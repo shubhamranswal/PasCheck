@@ -1,34 +1,297 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>PasPas — PasCheck</title>
-  <link rel="stylesheet" href="style.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/zxcvbn/4.4.2/zxcvbn.js"></script>
-</head>
-<body>
-  <div class="container">
-    <h1>🔐 PasCheck</h1>
-    <p>Check how strong and safe your password is.</p>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <input type="password" id="password" placeholder="Enter your password..." />
+    <title>PasCheck – Analyze Your Password Strength</title>
+    <meta
+      name="description"
+      content="PasCheck is a secure password strength analyzer with heatmaps, pattern detection, and breach checks. Built for privacy under the PasPas suite."
+    />
 
-    <div class="meter">
-      <div id="strengthBar"></div>
+    <!-- Open Graph -->
+    <meta property="og:title" content="PasCheck – Password Strength Analyzer" />
+    <meta
+      property="og:description"
+      content="Check your password’s strength with live heatmaps, weak pattern detection, and breach alerts. 100% client-side."
+    />
+    <meta
+      property="og:url"
+      content="https://shubhamranswal.github.io/PasCheck/"
+    />
+    <meta
+      property="og:image"
+      content="https://shubham-ranswal.web.app/portfolio_utilities/images/code.png"
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="PasCheck – Password Analyzer by PasPas"
+    />
+    <meta
+      name="twitter:description"
+      content="Analyze password strength, patterns, and breaches locally in your browser."
+    />
+    <meta
+      name="twitter:image"
+      content="https://shubham-ranswal.web.app/portfolio_utilities/images/code.png"
+    />
+
+    <!-- SEO & Accessibility -->
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://shubhamranswal.github.io/PasCheck/" />
+
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      href="https://shubham-ranswal.web.app/portfolio_utilities/images/code.png"
+      type="image/x-icon"
+    />
+    <link
+      rel="icon"
+      sizes="32x32"
+      href="https://shubham-ranswal.web.app/portfolio_utilities/images/code.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="https://shubham-ranswal.web.app/portfolio_utilities/images/code.png"
+    />
+    <meta name="theme-color" content="#4caf50" />
+
+    <!-- Styles & Scripts -->
+    <link rel="stylesheet" href="./utils/css/style.css" />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/zxcvbn/4.4.2/zxcvbn.js"
+      defer
+    ></script>
+    <script src="./utils/js/common-passwords.js" defer></script>
+    <script src="./utils/js/script.js" defer></script>
+  </head>
+
+  <body>
+<header class="page-header">
+  <h1>🔐 PasCheck</h1>
+  <p class="tagline">
+    Smart password tester with heatmaps and breach detection.
+  </p>
+  <ul class="features-list">
+    <li>🔍 Live character strength heatmap</li>
+    <li>⚡ Detects patterns & repeats</li>
+    <li>🔒 Breach check with HIBP API</li>
+    <li>🛡️ Fully client-side & private</li>
+    <li>🔑 Checks length, symbols, digits</li>
+    <li>📝 Actionable password checklist</li>
+    <li>🌙 Dark mode toggle</li>
+    <li>🔄 Real-time feedback</li>
+  </ul>
+</header>
+
+    <div id="darkModeToggle" class="toggle-fixed">
+      <span class="toggle-icon" id="sun">☀️</span>
+      <label class="switch">
+        <input type="checkbox" id="toggleMode" />
+        <span class="slider"></span>
+      </label>
+      <span class="toggle-icon" id="moon">🌙</span>
     </div>
-    <div id="strengthText"></div>
 
-    <ul id="checklist">
-      <li id="length" class="neutral">Minimum 12 characters</li>
-      <li id="uppercase" class="neutral">Contains uppercase letter</li>
-      <li id="lowercase" class="neutral">Contains lowercase letter</li>
-      <li id="number" class="neutral">Contains number</li>
-      <li id="symbol" class="neutral">Contains symbol</li>
-      <li id="common" class="neutral">Not a common password</li>
-    </ul>
-  </div>
+    <div class="container">
+      <p>Check how strong and safe your password is.</p>
 
-  <script src="common-passwords.js"></script>
-  <script src="script.js"></script>
-</body>
+      <input
+        type="password"
+        id="password"
+        placeholder="Enter your password..."
+        autocomplete="off"
+      />
+      <label class="switch">
+        <input type="checkbox" id="toggle-placeholder" />
+        <span class="slider"></span>
+      </label>
+      <span id="toggle-label">Show Password</span>
+
+      <div id="heatmap" class="heatmap"></div>
+
+      <div id="legend" class="legend">
+        <strong>Legend:</strong>
+        <div>
+          <span class="strong-char legend-box">🛡️</span> Strong character
+          (uppercase, digit, symbol)
+        </div>
+        <div>
+          <span class="neutral-char legend-box">✅</span> Neutral character
+          (lowercase letter)
+        </div>
+        <div>
+          <span class="weak-char legend-box">⚠️</span> Weak character or pattern
+          detected
+        </div>
+      </div>
+
+      <div class="meter">
+        <div id="strengthBar"></div>
+      </div>
+      <div id="strengthText" aria-live="polite">Strength: —</div>
+
+      <ul id="checklist">
+        <li id="length">Minimum 12 characters</li>
+        <li id="uppercase">Contains uppercase letter</li>
+        <li id="lowercase">Contains lowercase letter</li>
+        <li id="number">Contains number</li>
+        <li id="symbol">Contains symbol</li>
+        <li id="common">Not a common password</li>
+        <li id="breach">Not found in data breaches</li>
+      </ul>
+
+      <div class="generator-link">
+        <p>
+          Need a strong password?
+          <a href="https://shubhamranswal.github.io/PasGen/" target="_blank"
+            >Use PasGen ↗</a
+          >
+        </p>
+      </div>
+
+      <section class="faq">
+        <h2>🔍 Frequently Asked Questions</h2>
+
+        <details>
+          <summary>❓ What does PasCheck do?</summary>
+          <p>
+            PasCheck analyzes your password using open-source password strength
+            estimation (via
+            <code>zxcvbn</code>) and highlights weak segments using an
+            interactive heatmap. It also checks if your password has appeared in
+            data breaches.
+          </p>
+        </details>
+
+        <details>
+          <summary>🧠 What makes a password strong?</summary>
+          <p>
+            A strong password is typically at least 12 characters long, includes
+            a mix of uppercase and lowercase letters, numbers, and symbols.
+            Avoid dictionary words or common patterns like "password123".
+          </p>
+        </details>
+
+        <details>
+          <summary>
+            🛡️ Why do you show emoji instead of actual characters?
+          </summary>
+          <p>
+            To help you understand password complexity without revealing your
+            full password. Emojis indicate strength: 🛡️ (strong), ✅ (neutral),
+            ⚠️ (weak). This keeps you safer while still showing useful info.
+          </p>
+        </details>
+
+        <details>
+          <summary>🔐 Is my password sent or stored anywhere?</summary>
+          <p>
+            Never. All checks are done entirely in your browser. Even the breach
+            check uses a safe, anonymous method that never exposes your actual
+            password.
+          </p>
+        </details>
+
+        <details>
+          <summary>🔑 How can I improve my password?</summary>
+          <p>
+            Use longer passwords with a mix of characters and avoid reuse. Try
+            our password generator —
+            <a href="https://shubhamranswal.github.io/PasGen/" target="_blank"
+              >PasGen ↗</a
+            >
+            — to create secure ones instantly.
+          </p>
+        </details>
+
+        <details>
+          <summary>📛 Is it okay to reuse passwords?</summary>
+          <p>
+            No. Reusing passwords is one of the most common security risks. If
+            one site gets compromised, all other accounts using the same
+            password become vulnerable. Always use unique passwords.
+          </p>
+        </details>
+
+        <details>
+          <summary>🧪 What do the emojis mean?</summary>
+          <p>
+            We use simple emoji indicators: 🛡️ means strong character
+            (uppercase, digit, symbol), ✅ is neutral (lowercase letters), and
+            ⚠️ flags weak patterns or predictable segments.
+          </p>
+        </details>
+
+        <details>
+          <summary>💭 Is "pa$$word123" a strong password?</summary>
+          <p>
+            Nope! Even if it looks complex, it's still based on a common word
+            with predictable substitutions. Hackers can easily guess such
+            variations. Randomness matters more than clever letter swaps.
+          </p>
+        </details>
+
+        <details>
+          <summary>🎣 Can PasCheck detect phishing or unsafe websites?</summary>
+          <p>
+            No. PasCheck only checks the strength and safety of your passwords
+            locally. It doesn't monitor or evaluate websites. Use browser
+            extensions or antivirus tools to detect phishing attempts.
+          </p>
+        </details>
+
+        <details>
+          <summary>🧰 Should I use a password manager?</summary>
+          <p>
+            Absolutely! Password managers like Bitwarden, 1Password, or LastPass
+            help store unique, strong passwords securely. They also protect you
+            from phishing by auto-filling only on legitimate sites.
+          </p>
+        </details>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="https://github.com/shubhamranswal/PasCheck" target="_blank"
+          >GitHub</a
+        >
+        •
+        <a href="https://shubhamranswal.github.io/PasGen/" target="_blank"
+          >Try PasGen ↗</a
+        >
+        •
+        <a href="https://shubhamranswal.github.io/PasPas/" target="_blank"
+          >Try PasPas ↗</a
+        >
+        •
+        <a href="https://github.com/shubhamranswal/PasCheck" target="_blank"
+          >GitHub</a
+        >
+        •
+        <a
+          href="https://www.linkedin.com/in/shubhamranswal"
+          target="_blank"
+          rel="noopener"
+          aria-label="LinkedIn"
+          >LinkedIn</a
+        >
+      </div>
+      <p>
+        Part of <strong>PasPas</strong> suite • Made with ❤️ by
+        <a href="https://github.com/shubhamranswal" target="_blank"
+          >Shubham Singh Ranswal</a
+        >
+        <br />&copy; 2025 Shubham Singh Ranswal
+      </p>
+    </footer>
+  </body>
 </html>

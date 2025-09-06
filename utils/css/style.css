@@ -1,0 +1,585 @@
+/* Variables */
+:root {
+  --text-color: #222;
+  --text-secondary: #777;
+  --bg-light: #f9f9f9;
+  --bg-accent: #eef;
+  --toggle-bg-light: #eee;
+  --toggle-bg-dark: #333;
+  --toggle-color-light: #333;
+  --toggle-color-dark: #fff;
+}
+
+/* Reset & base */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg-light);
+  color: var(--text-color);
+  margin: 0;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+  max-width: 90vw;
+  margin: 0 auto;
+  background: #fff;
+  padding: 24px 32px;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.1);
+}
+
+/* Use either this generic header or .page-header */
+/* header is flex with space-between for layouts */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+/* .page-header is centered block header for title section */
+.page-header {
+  display: block;
+  text-align: center;
+  margin-top: 2rem;
+  margin-bottom: 1.5rem;
+  padding: 0 1rem;
+}
+
+.page-header h1 {
+  font-size: 3rem;
+  font-weight: 900;
+  margin-bottom: 0.25rem;
+  color: #2c3e50;
+}
+
+.page-header .tagline {
+  font-size: 1.25rem;
+  color: #555;
+  margin-bottom: 1rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-header .features-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 600px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 2rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.page-header .features-list li {
+  background: #f0f8ff;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+}
+
+/* Dark mode overrides */
+body.dark .page-header {
+  color: #eee;
+}
+
+body.dark .page-header h1 {
+  color: #f0f0f0;
+}
+
+body.dark .tagline {
+  color: #ccc;
+}
+
+body.dark .features-list {
+  color: #ddd;
+}
+
+body.dark .features-list li {
+  background: #44475a;
+  box-shadow: 0 2px 6px rgba(255 255 255 / 0.1);
+  color: #ddd;
+}
+
+/* Heading */
+h1 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.8rem;
+}
+
+/* Input */
+input#password {
+  width: 100%;
+  font-size: 1.1rem;
+  padding: 10px 12px;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  outline-offset: 2px;
+  transition: border-color 0.2s;
+  margin-bottom: 12px;
+}
+
+input#password:focus {
+  border-color: #4caf50;
+}
+
+/* Checkbox label */
+label {
+  font-size: 0.9rem;
+  color: #555;
+  user-select: none;
+}
+
+/* Heatmap */
+.heatmap {
+  font-family: monospace;
+  font-size: 1.3rem;
+  margin: 16px 0 24px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* Character classes */
+.strong-char {
+  color: #2e7d32; /* dark green */
+  font-weight: 700;
+}
+
+.neutral-char {
+  color: #f9a825; /* amber */
+  font-weight: 600;
+}
+
+.weak-char {
+  color: #c62828; /* red */
+  font-weight: 700;
+}
+
+/* Legend */
+.legend {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.legend div {
+  margin-top: 6px;
+}
+
+/* Strength meter */
+.meter {
+  background-color: #eee;
+  border-radius: 6px;
+  height: 12px;
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+#mstrengthBar {
+  width: 0;
+  height: 100%;
+  background-color: #4caf50;
+  transition: width 0.4s ease, background-color 0.4s ease;
+}
+
+#strengthBar {
+  height: 100%;
+  width: 0;
+  border-radius: 6px;
+  transition: width 0.4s ease, background-color 0.4s ease;
+}
+
+/* Strength text */
+#strengthText {
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* Checklist */
+#checklist {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 24px;
+  font-size: 0.95rem;
+}
+
+#checklist li {
+  padding-left: 24px;
+  margin-bottom: 8px;
+  position: relative;
+  user-select: none;
+}
+
+#checklist li.pass::before {
+  content: "✔";
+  color: #4caf50;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+#checklist li.fail::before {
+  content: "✘";
+  color: #c62828;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+#checklist li.neutral::before {
+  content: "•";
+  color: #999;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* Generator link */
+.generator-link p {
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.generator-link a {
+  color: #1976d2;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.generator-link a:hover,
+.generator-link a:focus {
+  text-decoration: underline;
+}
+
+/* Dark mode */
+body.dark {
+  background-color: #121212;
+  color: #ddd;
+}
+
+body.dark .container {
+  background-color: #1e1e1e;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.9);
+}
+
+body.dark input#password {
+  background-color: #333;
+  border-color: #555;
+  color: #ddd;
+}
+
+body.dark input#password:focus {
+  border-color: #81c784;
+}
+
+body.dark .legend {
+  color: #ccc;
+}
+
+body.dark #checklist li.pass::before {
+  color: #81c784;
+}
+
+body.dark #checklist li.fail::before {
+  color: #ef9a9a;
+}
+
+body.dark #checklist li.neutral::before {
+  color: #bbb;
+}
+
+body.dark .generator-link p {
+  color: #ddd;
+}
+
+body.dark .generator-link a {
+  color: #90caf9;
+}
+
+/* Responsive */
+@media (max-width: 520px) {
+  .container {
+    padding: 20px;
+  }
+
+  input#password {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 800px) {
+  .container {
+    max-width: 60vw;
+  }
+}
+
+/* Toggle Switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 26px;
+  vertical-align: middle;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ccc;
+  transition: 0.3s;
+  border-radius: 24px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 2px;
+  bottom: 2px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #4caf50;
+}
+
+input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+/* Label styling */
+#toggle-label {
+  font-size: 0.9rem;
+  margin-left: 10px;
+  vertical-align: middle;
+  user-select: none;
+  color: var(--text-color, #333);
+}
+
+.faq {
+  margin-top: 50px;
+  padding-top: 30px;
+  border-top: 1px solid #ddd;
+}
+
+body.dark .faq {
+  border-top-color: #555;
+}
+
+.faq h2 {
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  color: var(--text-color, #222);
+}
+
+body.dark .faq h2 {
+  color: #ddd;
+}
+
+.faq details {
+  background: var(--bg-light, #f9f9f9);
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  transition: all 0.3s ease;
+  color: var(--text-color, #333);
+}
+
+body.dark .faq details {
+  background: #2c2c2c;
+  border-color: #555;
+  color: #ddd;
+}
+
+.faq details[open] {
+  background-color: var(--bg-accent, #eef);
+  border-color: #88c;
+}
+
+body.dark .faq details[open] {
+  background-color: #3a3a4a;
+  border-color: #99aaff;
+}
+
+.faq summary {
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  outline: none;
+  user-select: none;
+  color: inherit;
+  position: relative;
+}
+
+.faq p {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-color, #333);
+}
+
+body.dark .faq p {
+  color: #ccc;
+}
+
+/* Remove default disclosure arrow */
+.faq details summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Rotate arrow when open */
+.faq details[open] summary::after {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  transition: transform 0.3s ease;
+  font-size: 1rem;
+  color: inherit;
+}
+
+.faq details summary::after {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: transform 0.3s ease;
+  font-size: 1rem;
+  color: inherit;
+}
+
+/* Animated FAQ open/close */
+.faq details[open] p {
+  animation: expand 0.3s ease-in;
+}
+
+@keyframes expand {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.site-footer {
+  margin-top: 60px;
+  padding: 20px 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-secondary, #777);
+  border-top: 1px solid #ccc;
+}
+
+.site-footer a {
+  color: inherit;
+  text-decoration: none;
+  margin: 0 6px;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+.footer-links {
+  margin-bottom: 6px;
+  color: #888;
+}
+
+
+#toggleMode {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  background: #333;
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  font-size: 1.25rem;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  z-index: 1000;
+  transition: background-color 0.3s ease;
+}
+
+#toggleMode:hover {
+  background: #555;
+}
+
+/* Adjust for dark mode */
+body.dark #toggleMode {
+  background: #eee;
+  color: #222;
+}
+body.dark #toggleMode:hover {
+  background: #ccc;
+}
+
+.toggle-fixed:hover::after {
+  content: 'Toggle Dark Mode';
+  position: absolute;
+  top: 110%;
+  right: 50%;
+  transform: translateX(50%);
+  background: #333;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.toggle-fixed {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+  font-size: 20px;
+  background: var(--toggle-bg, #eee);
+  padding: 6px 12px;
+  border-radius: 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Optional: Dark mode background for toggle container */
+body.dark .toggle-fixed {
+  --toggle-bg: #333;
+  color: #fff;
+}
