@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PasPas – PasCheck</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; max-width: 400px; margin: auto;}
+    #pwd { width: 100%; padding: 8px; font-size: 1em; }
+    #strengthBar {
+      height: 10px;
+      width: 100%;
+      background: #ddd;
+      margin: 10px 0;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    #strengthBar > div {
+      height: 100%;
+      width: 0;
+      transition: width 0.3s;
+    }
+    #feedback { margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>PasPas — PasCheck</h1>
+  <input type="password" id="pwd" placeholder="Type your password..." />
+  <div id="strengthBar"><div></div></div>
+  <div id="feedback">Enter a password to check its strength.</div>
+
+  <script>
+    // Basic list of commonly weak passwords
+    const commonPasswords = [
+      "password", "123456", "12345678", "qwerty", "abc123", "letmein", "monkey"
+      // You can extend this list with a more comprehensive local file
+    ];
+
+    const pwdInput = document.getElementById('pwd');
+    const barInner = document.querySelector('#strengthBar > div');
+    const feedback = document.getElementById('feedback');
+
+    pwdInput.addEventListener('input', () => {
+      const pwd = pwdInput.value;
+      const score = calculateScore(pwd);
+      updateMeter(score);
+      provideFeedback(pwd, score);
+    });
+
+    function calculateScore(pwd) {
+      let score = 0;
+      if (pwd.length >= 8) score += 20;
+      if (/[a-z]/.test(pwd)) score += 20;
+      if (/[A-Z]/.test(pwd)) score += 20;
+      if (/[0-9]/.test(pwd)) score += 20;
+      if (/[^A-Za-z0-9]/.test(pwd)) score += 20;
+      return score;
+    }
+
+    function updateMeter(score) {
+      barInner.style.width = score + '%';
+      if (score < 40) barInner.style.background = 'red';
+      else if (score < 80) barInner.style.background = 'orange';
+      else barInner.style.background = 'green';
+    }
+
+    function provideFeedback(pwd, score) {
+      if (!pwd) {
+        feedback.textContent = 'Enter a password to check its strength.';
+      } else if (commonPasswords.includes(pwd.toLowerCase())) {
+        feedback.textContent = 'This password is too common!';
+      } else if (score < 40) {
+        feedback.textContent = 'Weak — try adding uppercase, numbers, or symbols.';
+      } else if (score < 80) {
+        feedback.textContent = 'Moderate — consider adding symbols or increasing length.';
+      } else {
+        feedback.textContent = 'Strong password!';
+      }
+    }
+  </script>
+</body>
+</html>
